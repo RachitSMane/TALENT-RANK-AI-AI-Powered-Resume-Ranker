@@ -1,3 +1,5 @@
+# LEGACY (not used by app.py since v1.0.0): superseded by the talentrank/ package.
+# Kept for reference; see docs/TECHNICAL_AUDIT.md for the issues found in this module.
 from sklearn.metrics.pairwise import cosine_similarity
 
 def rank_candidates(vectors, filenames):

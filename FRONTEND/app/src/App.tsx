@@ -5,12 +5,9 @@ import Lenis from 'lenis';
 
 import Navigation from './sections/Navigation';
 import Hero from './sections/Hero';
-import TrustedBy from './sections/TrustedBy';
 import Features from './sections/Features';
 import HowItWorks from './sections/HowItWorks';
 import LiveDemo from './sections/LiveDemo';
-import Testimonials from './sections/Testimonials';
-import Pricing from './sections/Pricing';
 import CTA from './sections/CTA';
 import Footer from './sections/Footer';
 
@@ -114,17 +111,13 @@ function App() {
           />
 
           {/* SECTIONS */}
-          <TrustedBy />
-
+          {/* TrustedBy, Testimonials and Pricing were removed: they showed invented
+              companies, testimonials and unbuilt paid-plan features. */}
           <Features />
 
           <HowItWorks />
 
           <LiveDemo />
-
-          <Testimonials />
-
-          <Pricing />
 
           <CTA />
 

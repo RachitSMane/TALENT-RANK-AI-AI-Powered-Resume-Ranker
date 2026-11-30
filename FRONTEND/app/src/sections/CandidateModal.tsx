@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { X, Sparkles, Trophy, Brain } from 'lucide-react';
 
@@ -23,6 +23,28 @@ export default function CandidateModal({
 
   const backdropRef = useRef<HTMLDivElement>(null);
   const modalRef = useRef<HTMLDivElement>(null);
+
+  // Keep the latest onClose without re-running the open animation effect.
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
+  const handleClose = useCallback(() => {
+
+    gsap.to(modalRef.current, {
+      scale: 0.9,
+      opacity: 0,
+      duration: 0.25,
+    });
+
+    gsap.to(backdropRef.current, {
+      opacity: 0,
+      duration: 0.25,
+      onComplete: () => onCloseRef.current(),
+    });
+
+  }, []);
 
   useEffect(() => {
 
@@ -61,23 +83,7 @@ export default function CandidateModal({
       window.removeEventListener('keydown', handleEsc);
     };
 
-  }, []);
-
-  const handleClose = () => {
-
-    gsap.to(modalRef.current, {
-      scale: 0.9,
-      opacity: 0,
-      duration: 0.25,
-    });
-
-    gsap.to(backdropRef.current, {
-      opacity: 0,
-      duration: 0.25,
-      onComplete: onClose,
-    });
-
-  };
+  }, [handleClose]);
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
@@ -147,7 +153,7 @@ export default function CandidateModal({
                   </h2>
 
                   <p className="text-[#64748B] mt-1">
-                    AI Ranked Candidate
+                    Ranked Candidate
                   </p>
                 </div>
 
@@ -224,7 +230,7 @@ export default function CandidateModal({
               <Brain size={18} color="#22D3EE" />
 
               <h3 className="text-lg font-semibold text-white">
-                AI Insight
+                Key Finding
               </h3>
             </div>
 

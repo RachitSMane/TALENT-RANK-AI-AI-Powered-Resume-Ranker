@@ -8,27 +8,27 @@ gsap.registerPlugin(ScrollTrigger);
 const features = [
   {
     icon: FileText,
-    title: 'AI Resume Parsing',
+    title: 'Resume Parsing',
     description:
-      'Extract structured data from any resume format — PDF, DOCX, or plain text. Our NLP engine identifies skills, experience, education, and contact details automatically.',
+      'Reads text-based PDF, DOCX, TXT and Markdown resumes. Detects skills from a built-in taxonomy of 141 skills and certifications, plus years of experience and degree level. Scanned or unreadable files are flagged for manual review.',
   },
   {
     icon: BarChart3,
-    title: 'ATS Score Matching',
+    title: 'Transparent 0-100 Score',
     description:
-      'Compare every resume against your job description and receive a precise compatibility score from 0-100. No more gut-feeling decisions.',
+      'Each score is a weighted sum of required-skill coverage, preferred-skill coverage, job-description term coverage, experience and education, with the points for every component shown.',
   },
   {
     icon: TrendingUp,
-    title: 'Smart Ranking',
+    title: 'Evidence-Based Ranking',
     description:
-      'Candidates are ranked by composite AI scores using weighted factors: keyword match, experience relevance, skill depth, and semantic similarity.',
+      'Every skill credited to a candidate is backed by the resume line it came from. Skills named only in the job description are never attributed to candidates.',
   },
   {
     icon: Search,
-    title: 'Keyword Insights',
+    title: 'Skill Gap Insights',
     description:
-      'See exactly which keywords matched, which were missing, and get actionable suggestions to refine your job descriptions for better candidate alignment.',
+      'See which required and preferred skills each candidate shows and which are missing, along with the limitations of each evaluation.',
   },
 ];
 
@@ -125,7 +125,7 @@ export default function Features() {
             <span className="block">{splitText('Team Needs')}</span>
           </h2>
           <p className="mt-4 text-base text-[#64748B] max-w-[560px] mx-auto leading-relaxed">
-            From resume parsing to AI-powered ranking — a complete toolkit for
+            From resume parsing to explainable ranking: a practical toolkit for
             modern recruitment.
           </p>
         </div>

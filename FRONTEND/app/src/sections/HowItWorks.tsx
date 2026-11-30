@@ -9,25 +9,25 @@ const steps = [
     number: '01',
     title: 'Paste Job Description',
     description:
-      'Enter your job requirements, skills, and qualifications. Our AI analyzes the semantic structure of your description.',
+      'Enter your job requirements. Headings such as "Requirements" and "Nice to have" are used to separate required skills from preferred ones.',
   },
   {
     number: '02',
     title: 'Upload Resumes',
     description:
-      'Drag and drop candidate resumes in bulk. We support PDF, DOCX, and text formats with automatic parsing.',
+      'Upload up to 25 resumes at a time (PDF, DOCX, TXT or MD, up to 10 MB each). Unreadable or scanned files are listed for manual review.',
   },
   {
     number: '03',
-    title: 'AI Processing',
+    title: 'Evidence Matching',
     description:
-      'Our engine extracts skills, calculates ATS scores, and runs NLP similarity analysis against your job description.',
+      'The engine finds each required and preferred skill in every resume, checks years of experience and education, and measures coverage of the job description\'s key terms.',
   },
   {
     number: '04',
     title: 'Review Rankings',
     description:
-      'Get a ranked shortlist with detailed breakdowns. Click any candidate to see their full skill match analysis.',
+      'Get a ranked shortlist and a downloadable CSV report. Click any candidate to see their score, key finding and matched skills.',
   },
 ];
 

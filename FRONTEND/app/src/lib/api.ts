@@ -20,7 +20,15 @@ export async function rankCandidates(
   );
 
   if (!response.ok) {
-    throw new Error("Failed to rank candidates");
+    // The API returns {"error": "..."} with a user-safe message (validation, size limits).
+    let message = "Failed to rank candidates";
+    try {
+      const body = await response.json();
+      if (body && typeof body.error === "string") message = body.error;
+    } catch {
+      // Non-JSON error body: keep the generic message.
+    }
+    throw new Error(message);
   }
 
   return response.json();

@@ -15,10 +15,27 @@ import { rankCandidates } from '../lib/api';
 
 gsap.registerPlugin(ScrollTrigger);
 
+// Shape of one entry in the Flask /rank response (BACKEND/app.py: to_legacy_response).
+interface ApiCandidate {
+  name: string;
+  score: number;
+  rank?: number;
+  badge?: string;
+  insight?: string;
+  keywords?: string[];
+  confidence?: string;
+  components?: {
+    required_skills?: { value: number | null };
+  };
+}
+
 interface CandidateData {
   name: string;
   role: string;
   matchScore: number;
+  score: number;
+  badge: string;
+  rank: number;
   atsScore: number;
   keywordMatch: number;
   skills: { name: string; score: number }[];
@@ -168,6 +185,13 @@ export default function LiveDemo() {
 
   }, [candidates]);
 
+  // Quote every cell and neutralise spreadsheet formulas (CSV injection).
+  const csvCell = (value: unknown) => {
+    let text = String(value ?? '');
+    if (/^[=+\-@\t\r]/.test(text)) text = `'${text}`;
+    return `"${text.replace(/"/g, '""')}"`;
+  };
+
   const downloadCSVReport = () => {
 
     if (candidates.length === 0) {
@@ -193,7 +217,7 @@ export default function LiveDemo() {
 
     const csvContent = [
       headers.join(','),
-      ...rows.map((row) => row.join(','))
+      ...rows.map((row) => row.map(csvCell).join(','))
     ].join('\n');
 
     const blob = new Blob(
@@ -259,7 +283,7 @@ export default function LiveDemo() {
 
             <h2 className="anim-left text-[32px] sm:text-[40px] lg:text-[48px] font-bold text-[#E2E8F0] leading-[1.2] tracking-[-0.02em]">
 
-              See AI Ranking
+              See Explainable Ranking
               <br />
               in Action
 
@@ -267,7 +291,7 @@ export default function LiveDemo() {
 
             <p className="anim-left mt-4 text-base text-[#64748B] max-w-[480px] leading-relaxed">
 
-              Paste a job description and upload resumes to watch our AI rank candidates in real-time.
+              Paste a job description and upload resumes to see each candidate's score, matched skills and gaps.
 
             </p>
 
@@ -322,7 +346,7 @@ export default function LiveDemo() {
               <input
                 type="file"
                 multiple
-                accept=".pdf"
+                accept=".pdf,.docx,.txt,.md"
                 className="hidden"
                 id="resume-upload"
 
@@ -352,7 +376,7 @@ export default function LiveDemo() {
 
               <p className="text-xs text-[#334155] mt-1">
 
-                Supports PDF
+                PDF, DOCX, TXT or MD · up to 25 files, 10 MB each
 
               </p>
 
@@ -402,7 +426,7 @@ export default function LiveDemo() {
                     const transformed =
                       data.results.map(
                         (
-                          candidate: any,
+                          candidate: ApiCandidate,
                           index: number
                         ) => ({
 
@@ -410,38 +434,43 @@ export default function LiveDemo() {
                             candidate.name,
 
                           role:
-                            'AI Ranked Candidate',
+                            `${candidate.confidence || 'unknown'} evidence confidence`,
 
                           matchScore:
                             candidate.score,
 
+                          // Fields read by CandidateModal.
+                          score:
+                            candidate.score,
+
+                          badge:
+                            candidate.badge || '',
+
+                          rank:
+                            candidate.rank ?? index + 1,
+
                           atsScore:
                             candidate.score,
 
+                          // Required-skill coverage (0-100) from the score breakdown.
                           keywordMatch:
+                            candidate.components?.required_skills?.value ??
                             candidate.score,
 
                           skills: [],
 
                           tags: [
-                            'AI Ranked',
-                            'ATS Compatible',
+                            candidate.badge || 'Ranked',
+                            `${candidate.confidence || 'unknown'} confidence`,
                           ],
 
                           insight:
-                            candidate.score > 80
-                              ? 'Excellent alignment with job description.'
-                              : candidate.score > 60
-                              ? 'Strong candidate with relevant skills.'
-                              : 'Partial match based on keywords.',
+                            candidate.insight ||
+                            'See the score breakdown for details.',
 
+                          // Only skills evidenced in this candidate's resume; never placeholders.
                           keywords:
-                            candidate.keywords || [
-                              'React',
-                              'TypeScript',
-                              'Node.js',
-                              'REST APIs',
-                            ],
+                            candidate.keywords || [],
 
                           initial:
                             candidate.name[0],
@@ -464,7 +493,9 @@ export default function LiveDemo() {
                     console.error(error);
 
                     alert(
-                      'Failed to rank candidates'
+                      error instanceof Error
+                        ? error.message
+                        : 'Failed to rank candidates'
                     );
 
                   } finally {
@@ -604,7 +635,7 @@ export default function LiveDemo() {
 
                       <Trophy size={12} />
 
-                      BEST FIT
+                      TOP RANKED
 
                     </div>
 

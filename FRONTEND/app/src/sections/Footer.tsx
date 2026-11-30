@@ -1,9 +1,17 @@
-import { Github, Twitter, Linkedin, BrainCircuit } from 'lucide-react';
+import { Github, BrainCircuit } from 'lucide-react';
 
-const footerLinks = {
-  Product: ['Features', 'Pricing', 'Integrations', 'API'],
-  Company: ['About', 'Blog', 'Careers', 'Contact'],
-  Legal: ['Privacy', 'Terms', 'Security'],
+const REPO_URL = 'https://github.com/RachitSMane/TALENT-RANK-AI-AI-Powered-Resume-Ranker';
+
+// Only links that resolve to real content (placeholder pages were removed).
+const footerLinks: Record<string, { label: string; href: string }[]> = {
+  Product: [
+    { label: 'Features', href: '#features' },
+    { label: 'How It Works', href: '#how-it-works' },
+    { label: 'Live Demo', href: '#demo' },
+  ],
+  Project: [
+    { label: 'Source code', href: REPO_URL },
+  ],
 };
 
 export default function Footer() {
@@ -48,7 +56,7 @@ export default function Footer() {
             </div>
 
             <p className="mt-4 text-sm text-[#64748B] leading-relaxed">
-              AI-powered resume ranking platform for modern hiring teams.
+              Explainable resume screening for hiring teams.
             </p>
 
             <div
@@ -59,8 +67,8 @@ export default function Footer() {
               }}
             >
               <p className="text-xs text-[#94A3B8] leading-relaxed">
-                Powered by NLP, TF-IDF Vectorization,
-                Cosine Similarity & Machine Learning.
+                Skill-taxonomy matching with a transparent weighted score.
+                A screening aid: every result needs human review.
               </p>
             </div>
           </div>
@@ -74,12 +82,12 @@ export default function Footer() {
 
               <ul className="space-y-2.5">
                 {links.map((link) => (
-                  <li key={link}>
+                  <li key={link.label}>
                     <a
-                      href="#"
+                      href={link.href}
                       className="text-sm text-[#475569] hover:text-[#00D4FF] transition-colors duration-200"
                     >
-                      {link}
+                      {link.label}
                     </a>
                   </li>
                 ))}
@@ -101,24 +109,13 @@ export default function Footer() {
 
           <div className="flex items-center gap-4">
             <a
-              href="#"
+              href={REPO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Source code on GitHub"
               className="text-[#475569] hover:text-[#00D4FF] transition-colors duration-200"
             >
               <Github size={20} />
-            </a>
-
-            <a
-              href="#"
-              className="text-[#475569] hover:text-[#00D4FF] transition-colors duration-200"
-            >
-              <Twitter size={20} />
-            </a>
-
-            <a
-              href="#"
-              className="text-[#475569] hover:text-[#00D4FF] transition-colors duration-200"
-            >
-              <Linkedin size={20} />
             </a>
           </div>
         </div>

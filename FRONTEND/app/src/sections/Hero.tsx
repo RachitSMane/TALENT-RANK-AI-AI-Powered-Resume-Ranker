@@ -165,7 +165,7 @@ export default function Hero() {
 
           <span className="text-[#00D4FF] text-xs font-semibold tracking-[0.15em] uppercase">
 
-            AI-POWERED HIRING INTELLIGENCE
+            EXPLAINABLE RESUME SCREENING
 
           </span>
 
@@ -187,7 +187,7 @@ export default function Hero() {
 
           <span className="bg-gradient-to-r from-[#00D4FF] to-[#67E8F9] bg-clip-text text-transparent">
 
-            Rank Talent with AI.
+            Rank Talent with Evidence.
 
           </span>
 
@@ -202,11 +202,11 @@ export default function Hero() {
           }}
         >
 
-          TalentRank AI uses NLP, machine learning,
-          and intelligent resume analysis to instantly
-          rank candidates against your job descriptions —
-          helping recruiters reduce screening time and
-          hire the best talent faster.
+          TalentRank compares resumes with your job description
+          and shows, for every candidate, which required skills
+          are evidenced, which are missing, and exactly how the
+          0-100 score was calculated. It is a screening aid:
+          final decisions stay with your team.
 
         </p>
 
@@ -287,20 +287,21 @@ export default function Hero() {
           {[
             {
               icon: BrainCircuit,
-              title: 'AI Ranking',
-              value: '95%',
+              // Factual capability statements (no unmeasured accuracy claims).
+              title: 'Explainable Scores',
+              value: '0-100',
             },
 
             {
               icon: ShieldCheck,
-              title: 'ATS Accuracy',
-              value: '98%',
+              title: 'Processing',
+              value: 'Local',
             },
 
             {
               icon: Sparkles,
-              title: 'Screening Speed',
-              value: '10x',
+              title: 'Formats',
+              value: 'PDF · DOCX · TXT',
             },
 
           ].map((item) => {

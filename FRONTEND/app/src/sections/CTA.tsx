@@ -133,9 +133,9 @@ export default function CTA() {
           >
 
             <p className="mt-6 text-lg text-[#94A3B8] leading-relaxed max-w-2xl mx-auto">
-              TalentRank AI helps recruiters screen resumes faster,
-              identify top talent instantly, and improve hiring efficiency
-              using intelligent AI-powered ranking.
+              TalentRank compares every resume with your job description,
+              shows which required skills are evidenced and which are missing,
+              and explains each score, as a starting point for human review.
             </p>
 
             {/* BUTTONS */}
@@ -161,22 +161,22 @@ export default function CTA() {
               </a>
 
               <a
-                href="#pricing"
+                href="#how-it-works"
                 onClick={(e) => {
                   e.preventDefault();
                   document
-                    .querySelector('#pricing')
+                    .querySelector('#how-it-works')
                     ?.scrollIntoView({ behavior: 'smooth' });
                 }}
                 className="px-10 py-4 rounded-xl border border-cyan-400 text-cyan-400 font-semibold hover:bg-cyan-400 hover:text-black transition-all duration-300"
               >
-                View Pricing
+                How It Works
               </a>
 
             </div>
 
             <p className="mt-5 text-sm text-[#475569]">
-              No credit card required • AI-powered resume ranking • Downloadable reports
+              Explainable 0-100 scores • Missing-skill analysis • Downloadable CSV report
             </p>
 
           </div>

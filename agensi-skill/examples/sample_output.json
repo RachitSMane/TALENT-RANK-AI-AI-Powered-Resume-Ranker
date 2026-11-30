@@ -1,0 +1,1135 @@
+{
+  "tool": "TalentRank",
+  "engine_version": "1.0.0",
+  "reference_date": "2026-11-01",
+  "methodology": "Weighted sum of coverage ratios (required skills, preferred skills, job-description term coverage, experience, education). Components the job description does not specify are excluded and the remaining weights renormalised. Scores are bounded 0-100 and reproducible for identical inputs, configuration and reference date.",
+  "weights": {
+    "required_skills": 0.5,
+    "preferred_skills": 0.15,
+    "jd_term_coverage": 0.2,
+    "experience": 0.1,
+    "education": 0.05,
+    "semantic_similarity": 0.0
+  },
+  "job": {
+    "required_skills": [
+      "CI/CD",
+      "Django",
+      "Docker",
+      "FastAPI",
+      "Git",
+      "Microservices",
+      "PostgreSQL",
+      "Python",
+      "REST APIs",
+      "SQL"
+    ],
+    "preferred_skills": [
+      "AWS",
+      "Apache Kafka",
+      "Kubernetes",
+      "Redis",
+      "Unit Testing",
+      "pytest"
+    ],
+    "skill_categories": {
+      "Python": "Programming languages",
+      "SQL": "Programming languages",
+      "Django": "Frameworks & libraries",
+      "FastAPI": "Frameworks & libraries",
+      "pytest": "Frameworks & libraries",
+      "PostgreSQL": "Databases",
+      "Redis": "Databases",
+      "AWS": "Cloud platforms",
+      "Docker": "Tools & DevOps",
+      "Kubernetes": "Tools & DevOps",
+      "CI/CD": "Tools & DevOps",
+      "Git": "Tools & DevOps",
+      "Apache Kafka": "Tools & DevOps",
+      "REST APIs": "Technical skills & concepts",
+      "Microservices": "Technical skills & concepts",
+      "Unit Testing": "Technical skills & concepts"
+    },
+    "requirement_source": "auto",
+    "min_years_experience": 4.0,
+    "education_requirement": {
+      "level": 2,
+      "label": "Bachelor's degree",
+      "flexible": true
+    },
+    "key_terms": [
+      "api",
+      "backend",
+      "python",
+      "apache",
+      "aws",
+      "bachelor",
+      "build",
+      "ci/cd",
+      "code",
+      "computer",
+      "degree",
+      "designing",
+      "developer",
+      "development",
+      "django",
+      "docker",
+      "ecs",
+      "engineer",
+      "equivalent",
+      "example"
+    ],
+    "fairness_warnings": []
+  },
+  "summary": {
+    "submitted": 5,
+    "evaluated": 5,
+    "not_evaluated": 0,
+    "highest_score": 92.9,
+    "lowest_score": 7.8
+  },
+  "candidates": [
+    {
+      "candidate_id": "C01",
+      "name": "alex_rivera.md",
+      "file_type": "md",
+      "pages": 0,
+      "status": "ok",
+      "score": 92.9,
+      "components": {
+        "required_skills": {
+          "label": "Required skills coverage",
+          "applicable": true,
+          "value": 100.0,
+          "weight": 0.5263,
+          "points": 52.63
+        },
+        "preferred_skills": {
+          "label": "Preferred skills coverage",
+          "applicable": true,
+          "value": 100.0,
+          "weight": 0.1579,
+          "points": 15.79
+        },
+        "jd_term_coverage": {
+          "label": "Job-description term coverage",
+          "applicable": true,
+          "value": 66.1,
+          "weight": 0.2105,
+          "points": 13.91
+        },
+        "experience": {
+          "label": "Years of experience vs. requirement",
+          "applicable": true,
+          "value": 100.0,
+          "weight": 0.1053,
+          "points": 10.53
+        },
+        "education": {
+          "label": "Education vs. requirement",
+          "applicable": false,
+          "value": null,
+          "weight": 0.0,
+          "points": 0.0
+        },
+        "semantic_similarity": {
+          "label": "Semantic similarity (optional local model)",
+          "applicable": false,
+          "value": null,
+          "weight": 0.0,
+          "points": 0.0
+        }
+      },
+      "matched_required": [
+        {
+          "skill": "CI/CD",
+          "category": "Tools & DevOps",
+          "evidence": [
+            "- Maintained CI/CD pipelines in GitHub Actions; reviewed pull requests in Git."
+          ]
+        },
+        {
+          "skill": "Django",
+          "category": "Frameworks & libraries",
+          "evidence": [
+            "- Designed REST APIs in Django and FastAPI serving 2M requests per day.",
+            "Python, Django, FastAPI, PostgreSQL, SQL, Docker, Kubernetes, AWS, Redis, Kafka, Git, pytest"
+          ]
+        },
+        {
+          "skill": "Docker",
+          "category": "Tools & DevOps",
+          "evidence": [
+            "- Split a monolith into microservices deployed with Docker on AWS ECS and Lambda.",
+            "Python, Django, FastAPI, PostgreSQL, SQL, Docker, Kubernetes, AWS, Redis, Kafka, Git, pytest"
+          ]
+        },
+        {
+          "skill": "FastAPI",
+          "category": "Frameworks & libraries",
+          "evidence": [
+            "- Designed REST APIs in Django and FastAPI serving 2M requests per day.",
+            "Python, Django, FastAPI, PostgreSQL, SQL, Docker, Kubernetes, AWS, Redis, Kafka, Git, pytest"
+          ]
+        },
+        {
+          "skill": "Git",
+          "category": "Tools & DevOps",
+          "evidence": [
+            "- Maintained CI/CD pipelines in GitHub Actions; reviewed pull requests in Git.",
+            "Python, Django, FastAPI, PostgreSQL, SQL, Docker, Kubernetes, AWS, Redis, Kafka, Git, pytest"
+          ]
+        },
+        {
+          "skill": "Microservices",
+          "category": "Technical skills & concepts",
+          "evidence": [
+            "- Split a monolith into microservices deployed with Docker on AWS ECS and Lambda."
+          ]
+        },
+        {
+          "skill": "PostgreSQL",
+          "category": "Databases",
+          "evidence": [
+            "- Tuned PostgreSQL queries and indexes; wrote complex SQL for reporting.",
+            "Python, Django, FastAPI, PostgreSQL, SQL, Docker, Kubernetes, AWS, Redis, Kafka, Git, pytest"
+          ]
+        },
+        {
+          "skill": "Python",
+          "category": "Programming languages",
+          "evidence": [
+            "Backend engineer with 6 years of experience building Python services for fintech products.",
+            "- Built order services in Python with Redis caching and Kafka event streams."
+          ]
+        },
+        {
+          "skill": "REST APIs",
+          "category": "Technical skills & concepts",
+          "evidence": [
+            "- Designed REST APIs in Django and FastAPI serving 2M requests per day."
+          ]
+        },
+        {
+          "skill": "SQL",
+          "category": "Programming languages",
+          "evidence": [
+            "- Tuned PostgreSQL queries and indexes; wrote complex SQL for reporting.",
+            "Python, Django, FastAPI, PostgreSQL, SQL, Docker, Kubernetes, AWS, Redis, Kafka, Git, pytest"
+          ]
+        }
+      ],
+      "missing_required": [],
+      "matched_preferred": [
+        {
+          "skill": "AWS",
+          "category": "Cloud platforms",
+          "evidence": [
+            "- Split a monolith into microservices deployed with Docker on AWS ECS and Lambda.",
+            "Python, Django, FastAPI, PostgreSQL, SQL, Docker, Kubernetes, AWS, Redis, Kafka, Git, pytest"
+          ]
+        },
+        {
+          "skill": "Apache Kafka",
+          "category": "Tools & DevOps",
+          "evidence": [
+            "- Built order services in Python with Redis caching and Kafka event streams.",
+            "Python, Django, FastAPI, PostgreSQL, SQL, Docker, Kubernetes, AWS, Redis, Kafka, Git, pytest"
+          ]
+        },
+        {
+          "skill": "Kubernetes",
+          "category": "Tools & DevOps",
+          "evidence": [
+            "Python, Django, FastAPI, PostgreSQL, SQL, Docker, Kubernetes, AWS, Redis, Kafka, Git, pytest"
+          ]
+        },
+        {
+          "skill": "Redis",
+          "category": "Databases",
+          "evidence": [
+            "- Built order services in Python with Redis caching and Kafka event streams.",
+            "Python, Django, FastAPI, PostgreSQL, SQL, Docker, Kubernetes, AWS, Redis, Kafka, Git, pytest"
+          ]
+        },
+        {
+          "skill": "Unit Testing",
+          "category": "Technical skills & concepts",
+          "evidence": [
+            "- Introduced unit testing with pytest; coverage rose across the team."
+          ]
+        },
+        {
+          "skill": "pytest",
+          "category": "Frameworks & libraries",
+          "evidence": [
+            "- Introduced unit testing with pytest; coverage rose across the team.",
+            "Python, Django, FastAPI, PostgreSQL, SQL, Docker, Kubernetes, AWS, Redis, Kafka, Git, pytest"
+          ]
+        }
+      ],
+      "missing_preferred": [],
+      "other_skills": {
+        "Tools & DevOps": [
+          "GitHub",
+          "GitHub Actions"
+        ]
+      },
+      "certifications": [],
+      "experience": {
+        "years": 8.4,
+        "basis": "estimated from work-history date ranges",
+        "evidence": [
+          "Senior Backend Engineer, Example Payments Ltd (Jan 2021 - Present)",
+          "Backend Developer, Sample Retail Co (Jun 2018 - Dec 2020)"
+        ]
+      },
+      "education": {
+        "highest": "Bachelor's degree",
+        "evidence": [
+          "B.Tech in Computer Science, Example Institute of Technology, 2014 - 2018"
+        ]
+      },
+      "jd_terms_found": [
+        "api",
+        "backend",
+        "python",
+        "aws",
+        "ci/cd",
+        "computer",
+        "developer",
+        "django",
+        "docker",
+        "ecs",
+        "engineer",
+        "example",
+        "fastapi",
+        "git",
+        "kafka"
+      ],
+      "jd_terms_missing": [
+        "apache",
+        "bachelor",
+        "build",
+        "code",
+        "degree",
+        "designing",
+        "development",
+        "equivalent",
+        "hiring",
+        "nice",
+        "operate",
+        "optimisation",
+        "practical",
+        "practice",
+        "professional"
+      ],
+      "diagnostics": {
+        "tf_cosine_similarity": 0.5904
+      },
+      "extraction_warnings": [],
+      "text_chars": 941,
+      "strengths": [
+        "Shows 10 of 10 required skills: CI/CD, Django, Docker, FastAPI, Git, Microservices, PostgreSQL, Python (+2 more)",
+        "Also shows preferred skill(s): AWS, Apache Kafka, Kubernetes, Redis, Unit Testing, pytest",
+        "About 8.4 years of experience (estimated from work-history date ranges); job asks for 4+"
+      ],
+      "gaps": [],
+      "explanation": "Score 92.9/100. Required skills coverage: 100% x weight 0.53 = 52.6 pts. Preferred skills coverage: 100% x weight 0.16 = 15.8 pts. Job-description term coverage: 66% x weight 0.21 = 13.9 pts. Years of experience vs. requirement: 100% x weight 0.11 = 10.5 pts.",
+      "limitations": [
+        "Resume text is short; evidence may be incomplete",
+        "Skills are detected from wording only; skills described in other words, or in images, are missed"
+      ],
+      "confidence": "medium",
+      "rank": 1,
+      "tied_with": []
+    },
+    {
+      "candidate_id": "C04",
+      "name": "sam_patel.md",
+      "file_type": "md",
+      "pages": 0,
+      "status": "ok",
+      "score": 72.4,
+      "components": {
+        "required_skills": {
+          "label": "Required skills coverage",
+          "applicable": true,
+          "value": 90.0,
+          "weight": 0.5263,
+          "points": 47.37
+        },
+        "preferred_skills": {
+          "label": "Preferred skills coverage",
+          "applicable": true,
+          "value": 33.3,
+          "weight": 0.1579,
+          "points": 5.26
+        },
+        "jd_term_coverage": {
+          "label": "Job-description term coverage",
+          "applicable": true,
+          "value": 44.1,
+          "weight": 0.2105,
+          "points": 9.28
+        },
+        "experience": {
+          "label": "Years of experience vs. requirement",
+          "applicable": true,
+          "value": 100.0,
+          "weight": 0.1053,
+          "points": 10.53
+        },
+        "education": {
+          "label": "Education vs. requirement",
+          "applicable": false,
+          "value": null,
+          "weight": 0.0,
+          "points": 0.0
+        },
+        "semantic_similarity": {
+          "label": "Semantic similarity (optional local model)",
+          "applicable": false,
+          "value": null,
+          "weight": 0.0,
+          "points": 0.0
+        }
+      },
+      "matched_required": [
+        {
+          "skill": "CI/CD",
+          "category": "Tools & DevOps",
+          "evidence": [
+            "- Packaged services with Docker; used Git and GitLab CI for CI/CD."
+          ]
+        },
+        {
+          "skill": "Docker",
+          "category": "Tools & DevOps",
+          "evidence": [
+            "- Packaged services with Docker; used Git and GitLab CI for CI/CD.",
+            "Python, FastAPI, SQL, PostgreSQL, Docker, Git, pytest, Pandas"
+          ]
+        },
+        {
+          "skill": "FastAPI",
+          "category": "Frameworks & libraries",
+          "evidence": [
+            "- Developed FastAPI microservices and REST APIs for analytics dashboards.",
+            "Python, FastAPI, SQL, PostgreSQL, Docker, Git, pytest, Pandas"
+          ]
+        },
+        {
+          "skill": "Git",
+          "category": "Tools & DevOps",
+          "evidence": [
+            "- Packaged services with Docker; used Git and GitLab CI for CI/CD.",
+            "Python, FastAPI, SQL, PostgreSQL, Docker, Git, pytest, Pandas"
+          ]
+        },
+        {
+          "skill": "Microservices",
+          "category": "Technical skills & concepts",
+          "evidence": [
+            "- Developed FastAPI microservices and REST APIs for analytics dashboards."
+          ]
+        },
+        {
+          "skill": "PostgreSQL",
+          "category": "Databases",
+          "evidence": [
+            "- Wrote SQL against PostgreSQL; added pytest unit testing to legacy code.",
+            "Python, FastAPI, SQL, PostgreSQL, Docker, Git, pytest, Pandas"
+          ]
+        },
+        {
+          "skill": "Python",
+          "category": "Programming languages",
+          "evidence": [
+            "Python developer with 3 years of experience in data-heavy backend services.",
+            "Python Developer, Example Analytics (Aug 2022 - Present)"
+          ]
+        },
+        {
+          "skill": "REST APIs",
+          "category": "Technical skills & concepts",
+          "evidence": [
+            "- Developed FastAPI microservices and REST APIs for analytics dashboards."
+          ]
+        },
+        {
+          "skill": "SQL",
+          "category": "Programming languages",
+          "evidence": [
+            "- Wrote SQL against PostgreSQL; added pytest unit testing to legacy code.",
+            "Python, FastAPI, SQL, PostgreSQL, Docker, Git, pytest, Pandas"
+          ]
+        }
+      ],
+      "missing_required": [
+        "Django"
+      ],
+      "matched_preferred": [
+        {
+          "skill": "Unit Testing",
+          "category": "Technical skills & concepts",
+          "evidence": [
+            "- Wrote SQL against PostgreSQL; added pytest unit testing to legacy code."
+          ]
+        },
+        {
+          "skill": "pytest",
+          "category": "Frameworks & libraries",
+          "evidence": [
+            "- Wrote SQL against PostgreSQL; added pytest unit testing to legacy code.",
+            "Python, FastAPI, SQL, PostgreSQL, Docker, Git, pytest, Pandas"
+          ]
+        }
+      ],
+      "missing_preferred": [
+        "AWS",
+        "Apache Kafka",
+        "Kubernetes",
+        "Redis"
+      ],
+      "other_skills": {
+        "Technical skills & concepts": [
+          "Data Engineering",
+          "Data Science"
+        ],
+        "Tools & DevOps": [
+          "GitLab",
+          "GitLab CI"
+        ],
+        "Frameworks & libraries": [
+          "Pandas"
+        ]
+      },
+      "certifications": [],
+      "experience": {
+        "years": 4.8,
+        "basis": "estimated from work-history date ranges",
+        "evidence": [
+          "Python Developer, Example Analytics (Aug 2022 - Present)",
+          "Data Engineering Intern, Sample Labs (Jan 2022 - Jul 2022)"
+        ]
+      },
+      "education": {
+        "highest": "Master's degree",
+        "evidence": [
+          "Master of Science in Data Science, Example University, 2020 - 2022"
+        ]
+      },
+      "jd_terms_found": [
+        "api",
+        "backend",
+        "python",
+        "bachelor",
+        "ci/cd",
+        "code",
+        "developer",
+        "docker",
+        "example",
+        "fastapi",
+        "git",
+        "microservice",
+        "postgresql",
+        "pytest",
+        "rest"
+      ],
+      "jd_terms_missing": [
+        "apache",
+        "aws",
+        "build",
+        "computer",
+        "degree",
+        "designing",
+        "development",
+        "django",
+        "ecs",
+        "engineer",
+        "equivalent",
+        "hiring",
+        "kafka",
+        "kubernetes",
+        "lambda"
+      ],
+      "diagnostics": {
+        "tf_cosine_similarity": 0.4593
+      },
+      "extraction_warnings": [],
+      "text_chars": 713,
+      "strengths": [
+        "Shows 9 of 10 required skills: CI/CD, Docker, FastAPI, Git, Microservices, PostgreSQL, Python, REST APIs (+1 more)",
+        "Also shows preferred skill(s): Unit Testing, pytest",
+        "About 4.8 years of experience (estimated from work-history date ranges); job asks for 4+"
+      ],
+      "gaps": [
+        "No evidence of required skill(s): Django",
+        "Preferred skill(s) not found: AWS, Apache Kafka, Kubernetes, Redis"
+      ],
+      "explanation": "Score 72.4/100. Required skills coverage: 90% x weight 0.53 = 47.4 pts. Preferred skills coverage: 33% x weight 0.16 = 5.3 pts. Job-description term coverage: 44% x weight 0.21 = 9.3 pts. Years of experience vs. requirement: 100% x weight 0.11 = 10.5 pts.",
+      "limitations": [
+        "Resume text is short; evidence may be incomplete",
+        "Skills are detected from wording only; skills described in other words, or in images, are missed"
+      ],
+      "confidence": "medium",
+      "rank": 2,
+      "tied_with": []
+    },
+    {
+      "candidate_id": "C05",
+      "name": "taylor_brooks.md",
+      "file_type": "md",
+      "pages": 0,
+      "status": "ok",
+      "score": 47.4,
+      "components": {
+        "required_skills": {
+          "label": "Required skills coverage",
+          "applicable": true,
+          "value": 50.0,
+          "weight": 0.5263,
+          "points": 26.32
+        },
+        "preferred_skills": {
+          "label": "Preferred skills coverage",
+          "applicable": true,
+          "value": 33.3,
+          "weight": 0.1579,
+          "points": 5.26
+        },
+        "jd_term_coverage": {
+          "label": "Job-description term coverage",
+          "applicable": true,
+          "value": 25.3,
+          "weight": 0.2105,
+          "points": 5.34
+        },
+        "experience": {
+          "label": "Years of experience vs. requirement",
+          "applicable": true,
+          "value": 100.0,
+          "weight": 0.1053,
+          "points": 10.53
+        },
+        "education": {
+          "label": "Education vs. requirement",
+          "applicable": false,
+          "value": null,
+          "weight": 0.0,
+          "points": 0.0
+        },
+        "semantic_similarity": {
+          "label": "Semantic similarity (optional local model)",
+          "applicable": false,
+          "value": null,
+          "weight": 0.0,
+          "points": 0.0
+        }
+      },
+      "matched_required": [
+        {
+          "skill": "CI/CD",
+          "category": "Tools & DevOps",
+          "evidence": [
+            "- Built CI/CD pipelines with Jenkins and GitHub Actions; standardised Docker images."
+          ]
+        },
+        {
+          "skill": "Docker",
+          "category": "Tools & DevOps",
+          "evidence": [
+            "- Built CI/CD pipelines with Jenkins and GitHub Actions; standardised Docker images.",
+            "Python, Bash, Docker, Kubernetes, Terraform, AWS, Jenkins, PostgreSQL, Linux, Git"
+          ]
+        },
+        {
+          "skill": "Git",
+          "category": "Tools & DevOps",
+          "evidence": [
+            "Python, Bash, Docker, Kubernetes, Terraform, AWS, Jenkins, PostgreSQL, Linux, Git"
+          ]
+        },
+        {
+          "skill": "PostgreSQL",
+          "category": "Databases",
+          "evidence": [
+            "- Administered Linux servers, Nginx and PostgreSQL backups.",
+            "Python, Bash, Docker, Kubernetes, Terraform, AWS, Jenkins, PostgreSQL, Linux, Git"
+          ]
+        },
+        {
+          "skill": "Python",
+          "category": "Programming languages",
+          "evidence": [
+            "- Wrote Python and Bash tooling for deployment automation.",
+            "Python, Bash, Docker, Kubernetes, Terraform, AWS, Jenkins, PostgreSQL, Linux, Git"
+          ]
+        }
+      ],
+      "missing_required": [
+        "Django",
+        "FastAPI",
+        "Microservices",
+        "REST APIs",
+        "SQL"
+      ],
+      "matched_preferred": [
+        {
+          "skill": "AWS",
+          "category": "Cloud platforms",
+          "evidence": [
+            "- Ran Kubernetes clusters on AWS (EKS) and managed Terraform for 40 services.",
+            "AWS Certified Solutions Architect - Associate; Certified Kubernetes Administrator (CKA)"
+          ]
+        },
+        {
+          "skill": "Kubernetes",
+          "category": "Tools & DevOps",
+          "evidence": [
+            "- Ran Kubernetes clusters on AWS (EKS) and managed Terraform for 40 services.",
+            "AWS Certified Solutions Architect - Associate; Certified Kubernetes Administrator (CKA)"
+          ]
+        }
+      ],
+      "missing_preferred": [
+        "Apache Kafka",
+        "Redis",
+        "Unit Testing",
+        "pytest"
+      ],
+      "other_skills": {
+        "Programming languages": [
+          "Bash/Shell"
+        ],
+        "Tools & DevOps": [
+          "GitHub",
+          "GitHub Actions",
+          "Jenkins",
+          "Linux",
+          "Nginx",
+          "Terraform"
+        ]
+      },
+      "certifications": [
+        "AWS Certification",
+        "Certified Kubernetes Administrator"
+      ],
+      "experience": {
+        "years": 9.8,
+        "basis": "estimated from work-history date ranges",
+        "evidence": [
+          "Lead Platform Engineer, Example Cloud Services (Feb 2019 - Present)",
+          "Systems Engineer, Sample Hosting (Jan 2017 - Jan 2019)"
+        ]
+      },
+      "education": {
+        "highest": "Bachelor's degree",
+        "evidence": [
+          "Bachelor of Engineering in Electronics, Example Technical University, 2012 - 2016"
+        ]
+      },
+      "jd_terms_found": [
+        "python",
+        "aws",
+        "bachelor",
+        "ci/cd",
+        "docker",
+        "engineer",
+        "example",
+        "git",
+        "kubernetes",
+        "pipeline",
+        "postgresql",
+        "synthetic"
+      ],
+      "jd_terms_missing": [
+        "api",
+        "backend",
+        "apache",
+        "build",
+        "code",
+        "computer",
+        "degree",
+        "designing",
+        "developer",
+        "development",
+        "django",
+        "ecs",
+        "equivalent",
+        "fastapi",
+        "hiring"
+      ],
+      "diagnostics": {
+        "tf_cosine_similarity": 0.2676
+      },
+      "extraction_warnings": [],
+      "text_chars": 864,
+      "strengths": [
+        "Shows 5 of 10 required skills: CI/CD, Docker, Git, PostgreSQL, Python",
+        "Also shows preferred skill(s): AWS, Kubernetes",
+        "About 9.8 years of experience (estimated from work-history date ranges); job asks for 4+",
+        "Certifications mentioned: AWS Certification, Certified Kubernetes Administrator"
+      ],
+      "gaps": [
+        "No evidence of required skill(s): Django, FastAPI, Microservices, REST APIs, SQL",
+        "Preferred skill(s) not found: Apache Kafka, Redis, Unit Testing, pytest"
+      ],
+      "explanation": "Score 47.4/100. Required skills coverage: 50% x weight 0.53 = 26.3 pts. Preferred skills coverage: 33% x weight 0.16 = 5.3 pts. Job-description term coverage: 25% x weight 0.21 = 5.3 pts. Years of experience vs. requirement: 100% x weight 0.11 = 10.5 pts.",
+      "limitations": [
+        "Resume text is short; evidence may be incomplete",
+        "Skills are detected from wording only; skills described in other words, or in images, are missed"
+      ],
+      "confidence": "medium",
+      "rank": 3,
+      "tied_with": []
+    },
+    {
+      "candidate_id": "C02",
+      "name": "jordan_lee.md",
+      "file_type": "md",
+      "pages": 0,
+      "status": "ok",
+      "score": 42.0,
+      "components": {
+        "required_skills": {
+          "label": "Required skills coverage",
+          "applicable": true,
+          "value": 50.0,
+          "weight": 0.5263,
+          "points": 26.32
+        },
+        "preferred_skills": {
+          "label": "Preferred skills coverage",
+          "applicable": true,
+          "value": 0.0,
+          "weight": 0.1579,
+          "points": 0.0
+        },
+        "jd_term_coverage": {
+          "label": "Job-description term coverage",
+          "applicable": true,
+          "value": 24.7,
+          "weight": 0.2105,
+          "points": 5.21
+        },
+        "experience": {
+          "label": "Years of experience vs. requirement",
+          "applicable": true,
+          "value": 100.0,
+          "weight": 0.1053,
+          "points": 10.53
+        },
+        "education": {
+          "label": "Education vs. requirement",
+          "applicable": false,
+          "value": null,
+          "weight": 0.0,
+          "points": 0.0
+        },
+        "semantic_similarity": {
+          "label": "Semantic similarity (optional local model)",
+          "applicable": false,
+          "value": null,
+          "weight": 0.0,
+          "points": 0.0
+        }
+      },
+      "matched_required": [
+        {
+          "skill": "Docker",
+          "category": "Tools & DevOps",
+          "evidence": [
+            "- Used MongoDB and some PostgreSQL; containerised services with Docker.",
+            "JavaScript, TypeScript, React, Next.js, Node.js, Express.js, MongoDB, PostgreSQL, Docker, Git"
+          ]
+        },
+        {
+          "skill": "Git",
+          "category": "Tools & DevOps",
+          "evidence": [
+            "JavaScript, TypeScript, React, Next.js, Node.js, Express.js, MongoDB, PostgreSQL, Docker, Git"
+          ]
+        },
+        {
+          "skill": "PostgreSQL",
+          "category": "Databases",
+          "evidence": [
+            "- Used MongoDB and some PostgreSQL; containerised services with Docker.",
+            "JavaScript, TypeScript, React, Next.js, Node.js, Express.js, MongoDB, PostgreSQL, Docker, Git"
+          ]
+        },
+        {
+          "skill": "Python",
+          "category": "Programming languages",
+          "evidence": [
+            "Full-stack developer focused on JavaScript and Node.js, with some Python scripting.",
+            "- Wrote Python scripts to automate data imports."
+          ]
+        },
+        {
+          "skill": "REST APIs",
+          "category": "Technical skills & concepts",
+          "evidence": [
+            "- Built React and Next.js front ends backed by Node.js and Express.js REST APIs."
+          ]
+        }
+      ],
+      "missing_required": [
+        "CI/CD",
+        "Django",
+        "FastAPI",
+        "Microservices",
+        "SQL"
+      ],
+      "matched_preferred": [],
+      "missing_preferred": [
+        "AWS",
+        "Apache Kafka",
+        "Kubernetes",
+        "Redis",
+        "Unit Testing",
+        "pytest"
+      ],
+      "other_skills": {
+        "Programming languages": [
+          "CSS",
+          "JavaScript",
+          "TypeScript"
+        ],
+        "Frameworks & libraries": [
+          "Express.js",
+          "Next.js",
+          "Node.js",
+          "React",
+          "jQuery"
+        ],
+        "Databases": [
+          "MongoDB"
+        ]
+      },
+      "certifications": [],
+      "experience": {
+        "years": 7.3,
+        "basis": "estimated from work-history date ranges",
+        "evidence": [
+          "Software Developer, Demo Web Agency (Mar 2020 - Present)",
+          "Junior Developer, Placeholder Startup (Jul 2019 - Feb 2020)"
+        ]
+      },
+      "education": {
+        "highest": "Bachelor's degree",
+        "evidence": [
+          "Bachelor of Science in Information Technology, Sample University, 2015 - 2019"
+        ]
+      },
+      "jd_terms_found": [
+        "api",
+        "python",
+        "bachelor",
+        "developer",
+        "docker",
+        "git",
+        "postgresql",
+        "rest",
+        "science",
+        "software",
+        "synthetic"
+      ],
+      "jd_terms_missing": [
+        "backend",
+        "apache",
+        "aws",
+        "build",
+        "ci/cd",
+        "code",
+        "computer",
+        "degree",
+        "designing",
+        "development",
+        "django",
+        "ecs",
+        "engineer",
+        "equivalent",
+        "example"
+      ],
+      "diagnostics": {
+        "tf_cosine_similarity": 0.2424
+      },
+      "extraction_warnings": [],
+      "text_chars": 734,
+      "strengths": [
+        "Shows 5 of 10 required skills: Docker, Git, PostgreSQL, Python, REST APIs",
+        "About 7.3 years of experience (estimated from work-history date ranges); job asks for 4+"
+      ],
+      "gaps": [
+        "No evidence of required skill(s): CI/CD, Django, FastAPI, Microservices, SQL",
+        "Preferred skill(s) not found: AWS, Apache Kafka, Kubernetes, Redis, Unit Testing, pytest"
+      ],
+      "explanation": "Score 42.0/100. Required skills coverage: 50% x weight 0.53 = 26.3 pts. Preferred skills coverage: 0% x weight 0.16 = 0.0 pts. Job-description term coverage: 25% x weight 0.21 = 5.2 pts. Years of experience vs. requirement: 100% x weight 0.11 = 10.5 pts.",
+      "limitations": [
+        "Resume text is short; evidence may be incomplete",
+        "Skills are detected from wording only; skills described in other words, or in images, are missed"
+      ],
+      "confidence": "medium",
+      "rank": 4,
+      "tied_with": []
+    },
+    {
+      "candidate_id": "C03",
+      "name": "morgan_chen.md",
+      "file_type": "md",
+      "pages": 0,
+      "status": "ok",
+      "score": 7.8,
+      "components": {
+        "required_skills": {
+          "label": "Required skills coverage",
+          "applicable": true,
+          "value": 10.0,
+          "weight": 0.5263,
+          "points": 5.26
+        },
+        "preferred_skills": {
+          "label": "Preferred skills coverage",
+          "applicable": true,
+          "value": 0.0,
+          "weight": 0.1579,
+          "points": 0.0
+        },
+        "jd_term_coverage": {
+          "label": "Job-description term coverage",
+          "applicable": true,
+          "value": 12.0,
+          "weight": 0.2105,
+          "points": 2.52
+        },
+        "experience": {
+          "label": "Years of experience vs. requirement",
+          "applicable": true,
+          "value": 0.0,
+          "weight": 0.1053,
+          "points": 0.0
+        },
+        "education": {
+          "label": "Education vs. requirement",
+          "applicable": false,
+          "value": null,
+          "weight": 0.0,
+          "points": 0.0
+        },
+        "semantic_similarity": {
+          "label": "Semantic similarity (optional local model)",
+          "applicable": false,
+          "value": null,
+          "weight": 0.0,
+          "points": 0.0
+        }
+      },
+      "matched_required": [
+        {
+          "skill": "Git",
+          "category": "Tools & DevOps",
+          "evidence": [
+            "C++, C#, Java, JavaScript, HTML, CSS, Git"
+          ]
+        }
+      ],
+      "missing_required": [
+        "CI/CD",
+        "Django",
+        "Docker",
+        "FastAPI",
+        "Microservices",
+        "PostgreSQL",
+        "Python",
+        "REST APIs",
+        "SQL"
+      ],
+      "matched_preferred": [],
+      "missing_preferred": [
+        "AWS",
+        "Apache Kafka",
+        "Kubernetes",
+        "Redis",
+        "Unit Testing",
+        "pytest"
+      ],
+      "other_skills": {
+        "Programming languages": [
+          "C#",
+          "C++",
+          "CSS",
+          "HTML",
+          "Java",
+          "JavaScript"
+        ],
+        "Technical skills & concepts": [
+          "Data Structures & Algorithms"
+        ]
+      },
+      "certifications": [],
+      "experience": {
+        "years": null,
+        "basis": "not detected",
+        "evidence": []
+      },
+      "education": {
+        "highest": "Bachelor's degree",
+        "evidence": [
+          "Bachelor of Science in Computer Science, Sample State University, 2021 - 2025"
+        ]
+      },
+      "jd_terms_found": [
+        "bachelor",
+        "computer",
+        "git",
+        "science",
+        "software",
+        "synthetic"
+      ],
+      "jd_terms_missing": [
+        "api",
+        "backend",
+        "python",
+        "apache",
+        "aws",
+        "build",
+        "ci/cd",
+        "code",
+        "degree",
+        "designing",
+        "developer",
+        "development",
+        "django",
+        "docker",
+        "ecs"
+      ],
+      "diagnostics": {
+        "tf_cosine_similarity": 0.1233
+      },
+      "extraction_warnings": [],
+      "text_chars": 456,
+      "strengths": [
+        "Shows 1 of 10 required skills: Git"
+      ],
+      "gaps": [
+        "No evidence of required skill(s): CI/CD, Django, Docker, FastAPI, Microservices, PostgreSQL, Python, REST APIs (+1 more)",
+        "Preferred skill(s) not found: AWS, Apache Kafka, Kubernetes, Redis, Unit Testing, pytest",
+        "Job asks for 4+ years; no experience duration could be detected in the resume"
+      ],
+      "explanation": "Score 7.8/100. Required skills coverage: 10% x weight 0.53 = 5.3 pts. Preferred skills coverage: 0% x weight 0.16 = 0.0 pts. Job-description term coverage: 12% x weight 0.21 = 2.5 pts. Years of experience vs. requirement: 0% x weight 0.11 = 0.0 pts.",
+      "limitations": [
+        "Experience duration not detected; verify the work history manually",
+        "Resume text is short; evidence may be incomplete",
+        "Skills are detected from wording only; skills described in other words, or in images, are missed"
+      ],
+      "confidence": "medium",
+      "rank": 5,
+      "tied_with": []
+    }
+  ],
+  "not_evaluated": [],
+  "disclaimer": "TalentRank is a screening aid, not a hiring decision. Scores measure how much evidence of the job's stated requirements appears in each resume's text; they are not calibrated probabilities of job success and they cannot assess soft skills, potential, or anything the resume does not say. A qualified person must review every candidate, especially low scorers and documents that could not be read. Do not use scores as the sole basis for rejecting anyone."
+}

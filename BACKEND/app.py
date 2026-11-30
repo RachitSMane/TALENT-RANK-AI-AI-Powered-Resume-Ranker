@@ -1,117 +1,124 @@
-from flask import Flask, request, jsonify
+"""TalentRank Flask API (hardened).
+
+Uses the shared ``talentrank`` engine. Resumes are processed in memory only:
+nothing is written to disk, logged, or sent to external services.
+
+Configuration (environment variables):
+  TALENTRANK_ALLOWED_ORIGINS  comma-separated CORS origins (default: local dev servers)
+  FLASK_DEBUG                 "1" enables debug mode; NEVER enable on a reachable host
+  TALENTRANK_HOST / _PORT     bind address (default 127.0.0.1:5000)
+"""
+import logging
+import os
+import sys
+
+from flask import Flask, jsonify, request
 from flask_cors import CORS
+from werkzeug.exceptions import HTTPException
 
-from extractor import extract_text_from_pdf
-from preprocess import clean_text, extract_keywords
-from vectorizer import vectorize
-from ranker import rank_candidates
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-app = Flask(__name__)
+from talentrank import ValidationError, evaluate  # noqa: E402
+from talentrank.validation import MAX_FILE_BYTES  # noqa: E402
 
-CORS(app)
+MAX_WEB_FILES = 25
+DEFAULT_ORIGINS = "http://localhost:3000,http://127.0.0.1:3000,http://localhost:5173,http://127.0.0.1:5173"
 
-@app.route('/rank', methods=['POST'])
-def rank_resumes():
+logger = logging.getLogger("talentrank.api")
 
-    try:
-        job_description = request.form.get('job_description')
 
-        uploaded_files = request.files.getlist('resumes')
+def create_app() -> Flask:
+    app = Flask(__name__)
+    app.config["MAX_CONTENT_LENGTH"] = MAX_WEB_FILES * MAX_FILE_BYTES // 2 + 1024 * 1024  # ~126 MB hard cap
+    origins = [o.strip() for o in os.environ.get("TALENTRANK_ALLOWED_ORIGINS", DEFAULT_ORIGINS).split(",") if o.strip()]
+    CORS(app, resources={r"/rank": {"origins": origins}}, methods=["POST"], max_age=600)
 
-        if not job_description or not uploaded_files:
-            return jsonify({
-                "error": "Missing job description or resumes"
-            }), 400
+    @app.after_request
+    def security_headers(response):
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["X-Frame-Options"] = "DENY"
+        response.headers["Referrer-Policy"] = "no-referrer"
+        response.headers["Cache-Control"] = "no-store"
+        response.headers["Content-Security-Policy"] = "default-src 'none'; frame-ancestors 'none'"
+        return response
 
-        cleaned_resumes = []
+    @app.errorhandler(413)
+    def too_large(_error):
+        return jsonify({"error": "Upload too large. Each resume must be under 10 MB."}), 413
 
-        filenames = []
+    @app.errorhandler(404)
+    def not_found(_error):
+        return jsonify({"error": "Not found"}), 404
 
-        original_resume_texts = []
+    @app.errorhandler(405)
+    def method_not_allowed(_error):
+        return jsonify({"error": "Method not allowed"}), 405
 
-        # PROCESS RESUMES
-        for file in uploaded_files:
+    @app.get("/health")
+    def health():
+        return jsonify({"status": "ok"})
 
-            raw_text = extract_text_from_pdf(file)
+    @app.post("/rank")
+    def rank_resumes():
+        try:
+            job_description = request.form.get("job_description", "")
+            uploads = request.files.getlist("resumes")
+            if not uploads:
+                raise ValidationError("at least one resume is required")
+            if len(uploads) > MAX_WEB_FILES:
+                raise ValidationError(f"too many resumes (maximum {MAX_WEB_FILES} per request)")
+            files = []
+            for upload in uploads:
+                data = upload.stream.read(MAX_FILE_BYTES + 1)  # in memory; never saved
+                files.append((upload.filename or "unnamed", data))
+            result = evaluate(job_description, files)
+        except ValidationError as exc:
+            return jsonify({"error": str(exc)}), 400
+        except HTTPException:
+            raise  # e.g. 413 RequestEntityTooLarge -> handled by its error handler
+        except Exception as exc:  # never echo internals or document content
+            logger.error("ranking failed: %s", type(exc).__name__)
+            return jsonify({"error": "Internal error while ranking resumes."}), 500
+        return jsonify(to_legacy_response(result))
 
-            original_resume_texts.append(raw_text)
+    return app
 
-            cleaned_text = clean_text(raw_text)
 
-            cleaned_resumes.append(cleaned_text)
+def _badge(score: float) -> str:
+    if score >= 75:
+        return "Strong Match"
+    if score >= 50:
+        return "Moderate Match"
+    return "Limited Match"
 
-            filenames.append(file.filename)
 
-        # CLEAN JOB DESCRIPTION
-        cleaned_job_description = clean_text(job_description)
-
-        # VECTORIZE
-        vectors = vectorize(
-            cleaned_job_description,
-            cleaned_resumes
-        )
-
-        # RANK
-        ranked_results = rank_candidates(
-            vectors,
-            filenames
-        )
-
-        # ENHANCE RESULTS
-        enhanced_results = []
-
-        for index, result in enumerate(ranked_results):
-
-            score = result["score"]
-
-            resume_text = original_resume_texts[index]
-
-            keywords = extract_keywords(
-                resume_text + " " + job_description
-            )
-
-            # AI INSIGHT
-            if score >= 85:
-                insight = "Excellent match for the role with strong technical alignment."
-
-            elif score >= 70:
-                insight = "Strong candidate with relevant technical skills."
-
-            elif score >= 60:
-                insight = "Moderate alignment with the job requirements."
-
-            else:
-                insight = "Partial alignment detected. Candidate may require upskilling."
-
-            # BADGES
-            if index == 0:
-                badge = "🥇 Best Fit"
-
-            elif index == 1:
-                badge = "🥈 Strong Match"
-
-            else:
-                badge = "🥉 Potential Match"
-
-            enhanced_results.append({
-                "name": result["name"],
-                "score": result["score"],
-                "rank": result["rank"],
-                "keywords": keywords[:5],
-                "insight": insight,
-                "badge": badge
-            })
-
-        return jsonify({
-            "success": True,
-            "results": enhanced_results
+def to_legacy_response(result: dict) -> dict:
+    """Keep the original response shape for the existing frontend and add the explainable fields."""
+    results = []
+    for c in result["candidates"]:
+        matched = [m["skill"] for m in c["matched_required"] + c["matched_preferred"]]
+        results.append({
+            "name": c["name"],
+            "score": c["score"],
+            "rank": c["rank"],
+            "keywords": matched[:8],  # only skills evidenced in THIS candidate's resume
+            "insight": (c["strengths"][0] if c["strengths"] else "Few of the job's stated requirements were found in this resume."),
+            "badge": _badge(c["score"]),
+            "missing_skills": c["missing_required"],
+            "explanation": c["explanation"],
+            "strengths": c["strengths"],
+            "gaps": c["gaps"],
+            "limitations": c["limitations"],
+            "confidence": c["confidence"],
+            "components": c["components"],
         })
-
-    except Exception as e:
-        return jsonify({
-            "error": str(e)
-        }), 500
+    return {"success": True, "results": results, "not_evaluated": result["not_evaluated"],
+            "job": result["job"], "disclaimer": result["disclaimer"]}
 
 
-if __name__ == '__main__':
-    app.run(debug=True)
+app = create_app()
+
+if __name__ == "__main__":
+    app.run(host=os.environ.get("TALENTRANK_HOST", "127.0.0.1"),
+            port=int(os.environ.get("TALENTRANK_PORT", "5000")),
+            debug=os.environ.get("FLASK_DEBUG") == "1")

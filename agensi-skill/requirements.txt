@@ -1,0 +1,5 @@
+# TalentRank skill: runtime dependency (PDF reading only; pure Python, no native code).
+# Not bundled and never installed automatically. Install only with the user's permission.
+# DOCX/TXT/MD resumes need only the Python standard library.
+# Minimum Python: 3.10 (pypdf 7.x requires it). Tested only with Python 3.13 and pypdf 7.2.0.
+pypdf>=4.0,<8

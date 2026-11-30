@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">TalentRank AI</title>
+  <desc id="desc">Three candidate figures of rising height; the tallest, highlighted in cyan with a spark, is the top-ranked match.</desc>
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#13234A"/>
+      <stop offset="1" stop-color="#0A0E1A"/>
+    </linearGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset="1" stop-color="#0891B2"/>
+    </linearGradient>
+    <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3B6FA8"/>
+      <stop offset="1" stop-color="#25466F"/>
+    </linearGradient>
+    <linearGradient id="low" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#36557F"/>
+      <stop offset="1" stop-color="#263E60"/>
+    </linearGradient>
+  </defs>
+
+  <!-- tile -->
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#tile)"/>
+  <rect x="17.5" y="17.5" width="477" height="477" rx="110.5" fill="none" stroke="#00D4FF" stroke-opacity="0.28" stroke-width="3"/>
+
+  <!-- candidate 3 (lowest) -->
+  <circle cx="148" cy="262" r="28" fill="url(#low)"/>
+  <rect x="112" y="306" width="72" height="104" rx="22" fill="url(#low)"/>
+
+  <!-- candidate 2 -->
+  <circle cx="256" cy="206" r="28" fill="url(#mid)"/>
+  <rect x="220" y="250" width="72" height="160" rx="22" fill="url(#mid)"/>
+
+  <!-- candidate 1 (top match) -->
+  <circle cx="364" cy="146" r="32" fill="url(#top)"/>
+  <rect x="328" y="194" width="72" height="216" rx="22" fill="url(#top)"/>
+
+  <!-- AI spark -->
+  <path d="M424 74 L431 95 L452 102 L431 109 L424 130 L417 109 L396 102 L417 95 Z" fill="#E0FBFF"/>
+</svg>

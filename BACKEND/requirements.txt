@@ -1,7 +1,7 @@
-flask
-flask-cors
-pdfplumber
-spacy
-scikit-learn
-numpy
-pandas
+# TalentRank web API. The engine itself needs only pypdf (pure Python).
+flask>=3.0,<4
+flask-cors>=4.0,<7
+pypdf>=4.0,<8
+
+# Legacy modules (preprocess.py, vectorizer.py, ranker.py) are no longer used by app.py.
+# They are kept for reference only and need: spacy, scikit-learn, numpy, pdfplumber.

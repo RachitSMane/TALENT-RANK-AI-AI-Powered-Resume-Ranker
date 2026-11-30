@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "skills": [
+    {"name": "Salesforce", "category": "tools_devops", "aliases": ["salesforce", "sfdc", "salesforce crm"]},
+    {"name": "Stripe API", "category": "custom", "aliases": ["stripe", "stripe api"]},
+    {"name": "PCI DSS", "category": "certifications", "aliases": ["pci dss", "pci-dss", "pci compliance"]}
+  ]
+}
